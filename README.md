@@ -19,9 +19,25 @@ Everything runs locally on your machine using [faster-whisper](https://github.co
 ## Requirements
 
 - Python 3.10+
-- NVIDIA GPU with CUDA (tested on GTX 1080, 8 GB VRAM, uses ~1.8 GB)
+- NVIDIA GPU with CUDA (see [GPU Compatibility](#gpu-compatibility) below)
 - Windows (macOS support planned)
 - A microphone
+
+## GPU Compatibility
+
+Gladys works with **any NVIDIA GPU that supports CUDA**. Both Whisper models together use ~1.8 GB of VRAM, so any GPU with 4+ GB VRAM is sufficient.
+
+| GPU Generation | Architecture | Compute Type | Notes |
+|---|---|---|---|
+| GTX 10xx (Pascal) | sm_61 | float32 | Tested. No float16 support. |
+| RTX 20xx (Turing) | sm_75 | float32 (float16 capable) | Works out of the box. |
+| RTX 30xx (Ampere) | sm_86 | float32 (float16 capable) | Works out of the box. |
+| RTX 40xx (Ada Lovelace) | sm_89 | float32 (float16 capable) | Works out of the box. |
+| RTX 50xx (Blackwell) | sm_100 | float32 (float16 capable) | Works out of the box. |
+
+The code currently defaults to `float32` compute type for broad compatibility. RTX 20xx and newer GPUs support `float16`, which uses less VRAM and runs faster — a future update will auto-detect this.
+
+**No NVIDIA GPU?** Gladys falls back to CPU mode (`int8` compute) automatically, though transcription will be slower.
 
 ## Installation
 
