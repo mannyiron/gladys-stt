@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PostToolCall": [
+      {
+        "command": "python -m claude_env_setup.hooks.track_tool_call",
+        "timeout": 2000
+      }
+    ]
+  }
+}

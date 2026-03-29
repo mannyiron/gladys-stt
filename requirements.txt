@@ -1,0 +1,8 @@
+faster-whisper
+pyaudio
+numpy
+word2number
+pyttsx3
+keyboard
+pyyaml
+rapidfuzz
